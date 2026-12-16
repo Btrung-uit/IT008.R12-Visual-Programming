@@ -1,6 +1,7 @@
-﻿namespace DTO
+namespace _25521963_BT04
 {
-	public class SanPhamDTO
+	// internal chỉ hiểu trong packet thôi nên hải đổi qua public
+	public class SanPham
 	{
 		string _maSanPham;
 		string _tenSanPham;
@@ -13,10 +14,10 @@
 		public double DonGia { get => _donGia; set => _donGia = value; }
 		public string DonViTinh { get => _donViTinh; set => _donViTinh = value; }
 
-		public SanPhamDTO()
+		public SanPham()
 		{
 		}
-		public SanPhamDTO(
+		public SanPham(
 			string maSanPham,
 			string tenSanPham,
 			int soLuong,

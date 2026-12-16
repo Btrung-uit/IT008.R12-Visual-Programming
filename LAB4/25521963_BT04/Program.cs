@@ -1,4 +1,4 @@
-namespace QuanLySanPham
+namespace _25521963_BT04
 {
 	internal static class Program
 	{

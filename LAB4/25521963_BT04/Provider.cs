@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
 using Microsoft.Data.SqlClient;
-using DTO;
-using System.Text;
+using System.Data;
 
-namespace DAO
+namespace _25521963_BT04
 {
 	public class Provider
 	{
@@ -22,7 +18,7 @@ namespace DAO
 					Connection.Close();
 				Connection.Open();
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
 				throw;
 			}
@@ -49,7 +45,7 @@ namespace DAO
 				SqlDataAdapter da = new SqlDataAdapter(cmd);
 				da.Fill(dt);
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
 				throw;
 			}
@@ -60,7 +56,7 @@ namespace DAO
 			return dt;
 		}
 
-		public int ExecuteNonQuery(CommandType commandType, string sqISQL, params SqlParameter[] parameters)
+		public int ExecuteNonQuery(CommandType commandType, string sqlSQL, params SqlParameter[] parameters)
 		{
 			int nRow = 0;
 			try
@@ -68,7 +64,7 @@ namespace DAO
 				Connect();
 				SqlCommand cmd = Connection.CreateCommand();
 				cmd.CommandType = commandType;
-				cmd.CommandText = sqISQL;
+				cmd.CommandText = sqlSQL;
 
 				if (parameters != null && parameters.Length > 0)
 					cmd.Parameters.AddRange(parameters);
@@ -84,5 +80,6 @@ namespace DAO
 			}
 			return nRow;
 		}
+
 	}
 }
