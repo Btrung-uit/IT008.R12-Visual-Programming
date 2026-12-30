@@ -30,6 +30,9 @@
 		{
 			label1 = new Label();
 			dgvToDo = new DataGridView();
+			STT = new DataGridViewTextBoxColumn();
+			Title = new DataGridViewTextBoxColumn();
+			StartDate = new DataGridViewTextBoxColumn();
 			label2 = new Label();
 			tbSTT = new TextBox();
 			tbTitle = new TextBox();
@@ -37,12 +40,10 @@
 			label4 = new Label();
 			label5 = new Label();
 			dtpStartDate = new DateTimePicker();
-			dtpDueDate = new DateTimePicker();
+			tbDetail = new TextBox();
 			btnNew = new Button();
-			STT = new DataGridViewTextBoxColumn();
-			Title = new DataGridViewTextBoxColumn();
-			StartDate = new DataGridViewTextBoxColumn();
-			DueDate = new DataGridViewTextBoxColumn();
+			btnDelete = new Button();
+			btnUpdate = new Button();
 			((System.ComponentModel.ISupportInitialize)dgvToDo).BeginInit();
 			SuspendLayout();
 			// 
@@ -60,100 +61,22 @@
 			// 
 			dgvToDo.AllowUserToAddRows = false;
 			dgvToDo.AllowUserToDeleteRows = false;
-			dgvToDo.AutoGenerateColumns = false;
 			dgvToDo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 			dgvToDo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvToDo.Columns.AddRange(new DataGridViewColumn[] { STT, Title, StartDate, DueDate });
+			dgvToDo.Columns.AddRange(new DataGridViewColumn[] { STT, Title, StartDate });
 			dgvToDo.Location = new Point(12, 155);
 			dgvToDo.Name = "dgvToDo";
-			dgvToDo.ReadOnly = true;
 			dgvToDo.RowHeadersWidth = 51;
 			dgvToDo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 			dgvToDo.Size = new Size(553, 363);
 			dgvToDo.TabIndex = 1;
-			// 
-			// label2
-			// 
-			label2.AutoSize = true;
-			label2.Location = new Point(22, 54);
-			label2.Name = "label2";
-			label2.Size = new Size(33, 20);
-			label2.TabIndex = 2;
-			label2.Text = "STT";
-			// 
-			// tbSTT
-			// 
-			tbSTT.Location = new Point(101, 51);
-			tbSTT.Name = "tbSTT";
-			tbSTT.ReadOnly = true;
-			tbSTT.Size = new Size(152, 27);
-			tbSTT.TabIndex = 3;
-			// 
-			// tbTitle
-			// 
-			tbTitle.Location = new Point(388, 51);
-			tbTitle.Name = "tbTitle";
-			tbTitle.Size = new Size(152, 27);
-			tbTitle.TabIndex = 5;
-			// 
-			// label3
-			// 
-			label3.AutoSize = true;
-			label3.Location = new Point(309, 54);
-			label3.Name = "label3";
-			label3.Size = new Size(38, 20);
-			label3.TabIndex = 4;
-			label3.Text = "Title";
-			// 
-			// label4
-			// 
-			label4.AutoSize = true;
-			label4.Location = new Point(309, 87);
-			label4.Name = "label4";
-			label4.Size = new Size(72, 20);
-			label4.TabIndex = 8;
-			label4.Text = "Due Date";
-			// 
-			// label5
-			// 
-			label5.AutoSize = true;
-			label5.Location = new Point(22, 87);
-			label5.Name = "label5";
-			label5.Size = new Size(76, 20);
-			label5.TabIndex = 6;
-			label5.Text = "Start Date";
-			// 
-			// dtpStartDate
-			// 
-			dtpStartDate.CustomFormat = "dd/MM/yyyy";
-			dtpStartDate.Format = DateTimePickerFormat.Custom;
-			dtpStartDate.Location = new Point(101, 82);
-			dtpStartDate.Name = "dtpStartDate";
-			dtpStartDate.Size = new Size(152, 27);
-			dtpStartDate.TabIndex = 10;
-			// 
-			// dtpDueDate
-			// 
-			dtpDueDate.CustomFormat = "dd/MM/yyyy";
-			dtpDueDate.Format = DateTimePickerFormat.Custom;
-			dtpDueDate.Location = new Point(388, 82);
-			dtpDueDate.Name = "dtpDueDate";
-			dtpDueDate.Size = new Size(152, 27);
-			dtpDueDate.TabIndex = 11;
-			// 
-			// btnNew
-			// 
-			btnNew.Location = new Point(446, 120);
-			btnNew.Name = "btnNew";
-			btnNew.Size = new Size(94, 29);
-			btnNew.TabIndex = 12;
-			btnNew.Text = "New";
-			btnNew.UseVisualStyleBackColor = true;
-			btnNew.Click += btnNew_Click;
+			dgvToDo.CellValueChanged += dgvToDo_CellValueChanged;
+			dgvToDo.CurrentCellDirtyStateChanged += dgvToDo_CurrentCellDirtyStateChanged;
+			dgvToDo.SelectionChanged += dgvToDo_SelectionChanged;
 			// 
 			// STT
 			// 
-			STT.DataPropertyName = "STT";
+			STT.DataPropertyName = "TodoId";
 			STT.HeaderText = "STT";
 			STT.MinimumWidth = 6;
 			STT.Name = "STT";
@@ -175,13 +98,103 @@
 			StartDate.Name = "StartDate";
 			StartDate.ReadOnly = true;
 			// 
-			// DueDate
+			// label2
 			// 
-			DueDate.DataPropertyName = "DueDate";
-			DueDate.HeaderText = "Due Date";
-			DueDate.MinimumWidth = 6;
-			DueDate.Name = "DueDate";
-			DueDate.ReadOnly = true;
+			label2.AutoSize = true;
+			label2.Location = new Point(22, 54);
+			label2.Name = "label2";
+			label2.Size = new Size(22, 20);
+			label2.TabIndex = 2;
+			label2.Text = "Id";
+			// 
+			// tbSTT
+			// 
+			tbSTT.Location = new Point(101, 51);
+			tbSTT.Name = "tbSTT";
+			tbSTT.ReadOnly = true;
+			tbSTT.Size = new Size(152, 27);
+			tbSTT.TabIndex = 3;
+			// 
+			// tbTitle
+			// 
+			tbTitle.Location = new Point(388, 51);
+			tbTitle.Name = "tbTitle";
+			tbTitle.Size = new Size(152, 27);
+			tbTitle.TabIndex = 5;
+			// 
+			// label3
+			// 
+			label3.AutoSize = true;
+			label3.Location = new Point(297, 54);
+			label3.Name = "label3";
+			label3.Size = new Size(38, 20);
+			label3.TabIndex = 4;
+			label3.Text = "Title";
+			// 
+			// label4
+			// 
+			label4.AutoSize = true;
+			label4.Location = new Point(297, 87);
+			label4.Name = "label4";
+			label4.Size = new Size(85, 20);
+			label4.TabIndex = 8;
+			label4.Text = "Description";
+			// 
+			// label5
+			// 
+			label5.AutoSize = true;
+			label5.Location = new Point(22, 87);
+			label5.Name = "label5";
+			label5.Size = new Size(76, 20);
+			label5.TabIndex = 6;
+			label5.Text = "Start Date";
+			// 
+			// dtpStartDate
+			// 
+			dtpStartDate.CustomFormat = "dd/MM/yyyy";
+			dtpStartDate.Format = DateTimePickerFormat.Custom;
+			dtpStartDate.Location = new Point(101, 82);
+			dtpStartDate.Name = "dtpStartDate";
+			dtpStartDate.Size = new Size(152, 27);
+			dtpStartDate.TabIndex = 10;
+			// 
+			// tbDetail
+			// 
+			tbDetail.Location = new Point(388, 82);
+			tbDetail.MaxLength = 500;
+			tbDetail.Name = "tbDetail";
+			tbDetail.Size = new Size(152, 27);
+			tbDetail.TabIndex = 11;
+			// 
+			// btnNew
+			// 
+			btnNew.Location = new Point(446, 120);
+			btnNew.Name = "btnNew";
+			btnNew.Size = new Size(94, 29);
+			btnNew.TabIndex = 12;
+			btnNew.Text = "New";
+			btnNew.UseVisualStyleBackColor = true;
+			btnNew.Click += btnNew_Click;
+			// 
+			// btnDelete
+			// 
+			btnDelete.Location = new Point(346, 120);
+			btnDelete.Name = "btnDelete";
+			btnDelete.Size = new Size(94, 29);
+			btnDelete.TabIndex = 13;
+			btnDelete.Text = "Delete";
+			btnDelete.UseVisualStyleBackColor = true;
+			btnDelete.Click += btnDelete_Click;
+			// 
+			// btnUpdate
+			// 
+			btnUpdate.Location = new Point(246, 120);
+			btnUpdate.Name = "btnUpdate";
+			btnUpdate.Size = new Size(94, 29);
+			btnUpdate.TabIndex = 14;
+			btnUpdate.Text = "Update";
+			btnUpdate.UseVisualStyleBackColor = true;
+			btnUpdate.Click += btnUpdate_Click;
 			// 
 			// Form1
 			// 
@@ -189,7 +202,9 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(577, 530);
 			Controls.Add(btnNew);
-			Controls.Add(dtpDueDate);
+			Controls.Add(btnDelete);
+			Controls.Add(btnUpdate);
+			Controls.Add(tbDetail);
 			Controls.Add(dtpStartDate);
 			Controls.Add(label4);
 			Controls.Add(label5);
@@ -217,11 +232,14 @@
 		private Label label4;
 		private Label label5;
 		private DateTimePicker dtpStartDate;
-		private DateTimePicker dtpDueDate;
+		private TextBox tbDetail;
 		private Button btnNew;
+		private Button btnDelete;
+		private Button btnUpdate;
 		private DataGridViewTextBoxColumn STT;
 		private DataGridViewTextBoxColumn Title;
 		private DataGridViewTextBoxColumn StartDate;
-		private DataGridViewTextBoxColumn DueDate;
+		private DataGridViewTextBoxColumn Detail;
+		private DataGridViewCheckBoxColumn IsCompleted;
 	}
 }
